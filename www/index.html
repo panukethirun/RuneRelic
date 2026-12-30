@@ -15,17 +15,18 @@
   </header>
   <section class="enemy-panel" aria-label="การต่อสู้">
     <div class="arena">
-      <div class="arena-art" id="arena-art" aria-hidden="true"></div><div class="enemy-emblem" id="enemy-icon" aria-hidden="true">🍄</div><div class="battle-fx" id="battle-fx" aria-hidden="true"></div>
+      <div class="arena-art" id="arena-art" aria-hidden="true"></div><div class="arena-art enemy-cutout" id="enemy-cutout" aria-hidden="true"></div><div class="enemy-emblem" id="enemy-icon" aria-hidden="true">🍄</div><div class="battle-fx" id="battle-fx" aria-hidden="true"></div>
       <div class="region" id="region"></div>
       <div class="intent" id="intent"></div>
     </div>
     <div class="enemy-detail"><div><strong id="enemy-name"></strong><small id="enemy-sub"></small></div><span id="enemy-count" class="num"></span></div>
     <div class="meter enemy-meter" role="meter" aria-label="HP ศัตรู" aria-valuemin="0" id="enemy-meter"><i id="enemy-fill"></i></div>
   </section>
-  <section class="player-panel">
+  <section class="player-panel" id="player-panel">
     <div class="player-icon" aria-hidden="true"><div class="hero-art"></div><span>✺</span></div>
     <div class="player-main"><div class="player-line"><strong>นักสำรวจรูน</strong><span class="num" id="player-health"></span></div><div class="meter player-meter" role="meter" aria-label="HP ผู้เล่น" aria-valuemin="0" id="player-meter"><i id="player-fill"></i></div></div>
     <div class="shield" aria-label="โล่">⬡ <b id="shield">0</b></div>
+    <div class="player-flash" id="player-flash" aria-hidden="true"></div><div class="player-fx" id="player-fx" aria-hidden="true"></div>
   </section>
   <div class="board-head"><p id="message" aria-live="polite"></p><button class="hint" id="hint">ใบ้</button></div>
   <section class="board" id="board" aria-label="กระดานรูน 6 คูณ 6"></section>

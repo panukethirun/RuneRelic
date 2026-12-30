@@ -34,9 +34,11 @@ npm run android
 
 ## Architecture
 - `www/engine.js`: pure game logic (board, match, cascade, combat, perks)
+- `www/timeline.js`: animation timing and half-turn views; no combat rules
 - `www/app.js`: presentation + touch/click controls, browser local combo record
 - `www/style.css`: responsive portrait UI
 - `tests/engine.test.js`: automated engine tests
+- `tests/timeline.test.js`: checks that what is animated always adds up to the engine result
 - `capacitor.config.json`: shared native shell config
 
 ## MVP direction
@@ -73,3 +75,11 @@ Verification in this workspace: nine Node tests passed, JS syntax checks passed;
 
 ### Image generation prompt
 Use case: stylized-concept. Asset type: original mobile game battle-stage art atlas for Rune & Relic, a cute fantasy puzzle RPG. Generate ONE perfectly aligned two-by-two sprite atlas with FOUR equally sized landscape panels, straight seamless hard dividing borders exactly at the half-width and half-height, no gutters or margins, no text/UI/logos. Each panel should be a complete colorful polished hand-painted 2D game illustration, not a mockup. Top left: friendly round green moss mushroom monster with cream cap, little arms and big expressive eyes, in a sunlit emerald forest clearing with soft green rays; centered subject in middle 50% of panel. Top right: charming little orange-red fire dragon guardian with round head and amber eyes, centered in a golden ancient flame shrine with soft glowing stones. Bottom left: adorable mysterious purple shadow king creature with small crown and glowing lavender eyes, centered in a deep violet enchanted castle hall, warm moonlight. Bottom right: an original brave chibi fox-eared explorer hero with teal scarf and tan leather field outfit, cheerful determined expression, centered portrait head and shoulders on mint green background. All four share a cohesive original Cute Fantasy art direction, chibi proportions, softly painted clean readable silhouettes, warm saturated colors, tasteful dimensional shading, cozy adventurous feeling rather than childish preschool art. Each enemy centered so a wide horizontal crop retains the face. No other characters, no duplicate creatures, no white border, no words, no watermark.
+
+## v0.3 — Game feel (in progress)
+- A turn now plays in order: swap, match, fall, each cascade, the player's hit, then the enemy's attack. A swap with no match slides back.
+- The enemy winds up, lunges and hits; damage taken and damage blocked by the shield are shown separately.
+- `engine.js` is unchanged. It resolves the whole turn first and `app.js` replays it, so timing cannot affect combat. Tune the speed in `TIMING` in `www/timeline.js`.
+- The lunge uses a soft-masked copy of the atlas image until layered character art exists.
+- `prefers-reduced-motion` skips the movement and keeps the numbers.
+- Not done yet: idle animation, sound, small-screen layout, native smoke test.
