@@ -82,4 +82,5 @@ Use case: stylized-concept. Asset type: original mobile game battle-stage art at
 - `engine.js` is unchanged. It resolves the whole turn first and `app.js` replays it, so timing cannot affect combat. Tune the speed in `TIMING` in `www/timeline.js`.
 - The lunge uses a soft-masked copy of the atlas image until layered character art exists.
 - `prefers-reduced-motion` skips the movement and keeps the numbers.
-- Not done yet: idle animation, sound, small-screen layout, native smoke test.
+- The whole game fits one portrait screen from 320×568 up, safe areas included. Only the board shrinks and only the enemy scene grows; screens 700px high or less hide the footer.
+- Not done yet: idle animation, sound, native smoke test.
