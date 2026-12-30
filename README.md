@@ -26,7 +26,8 @@ npm run android
 - iOS: Xcode ที่รองรับ Capacitor 8, เลือก Team และ Bundle ID จริง, Run บนอุปกรณ์หรือ Simulator
 - Android: Android Studio, SDK/JDK ตามเอกสาร Capacitor 8, Run ใน emulator หรือเครื่องจริง
 - หลังแก้ www: `npm run native:sync`
-- ตั้ง portrait orientation ใน native target ก่อน release และทดสอบ safe areas จริง
+- iOS ล็อกแนวตั้งแล้วใน `ios/App/App/Info.plist`; Android ยังไม่ได้ตั้ง และยังต้องทดสอบ safe areas บนเครื่องจริง
+- `npm run native:setup` จะสร้างโปรเจกต์ Android ด้วย ถ้าต้องการอัปเดตเฉพาะ iOS ใช้ `npx cap sync ios`
 - ค่า app ID ยังเป็น placeholder; เปลี่ยนก่อนสร้าง signing credentials/ส่ง Store
 - Browser prototype ทำงาน offline จากไฟล์ในเครื่องเมื่อเปิดผ่าน local server; ยังไม่มี native builds, IAP, analytics, consent flow หรือ cloud save
 
@@ -51,7 +52,7 @@ Audience: Thai casual players who enjoy RPG progression. Portrait 6x6 board; ori
 4. Implement privacy-aware analytics and optional rewarded ads/IAP only after playtest validation.
 5. App Store / Play Store internal testing and Thai soft launch.
 
-Native targets are intentionally not generated until dependencies/SDKs are available; no claim of iOS/Android build success yet.
+The iOS project is in `ios/` and builds for the Simulator. The Android project is not generated yet, and no build has been signed or run on a real device.
 
 ## Engine evaluation: Clay Engine (30 Dec 2026)
 Clay is promising as an AI-first TypeScript/native game runtime: the current docs describe iOS 17+ device/simulator builds, Android ARM64 8+ APK, and Play Store AAB. It requires an Apple Silicon Mac for mobile builds, appropriate SDKs and sign-in before building. The prior mobile docs described experimental support; the newer docs are more concrete, but App Store/TestFlight submission has not been verified here.
@@ -83,4 +84,5 @@ Use case: stylized-concept. Asset type: original mobile game battle-stage art at
 - The lunge uses a soft-masked copy of the atlas image until layered character art exists.
 - `prefers-reduced-motion` skips the movement and keeps the numbers.
 - The whole game fits one portrait screen from 320×568 up, safe areas included. Only the board shrinks and only the enemy scene grows; screens 700px high or less hide the footer.
-- Not done yet: idle animation, sound, native smoke test.
+- iOS (Capacitor 8.7.2) builds and runs in the iPhone 17e Simulator (iOS 27.2), locked to portrait. Not yet run on a real device; Android has not been generated.
+- Not done yet: idle animation, sound, app icon and splash art, real-device test, Android.
