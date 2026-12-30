@@ -1,0 +1,12 @@
+{
+  "appId": "com.runerelic.prototype",
+  "appName": "Rune & Relic",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#f7f0df"
+  },
+  "ios": {
+    "backgroundColor": "#f7f0df",
+    "contentInset": "never"
+  }
+}

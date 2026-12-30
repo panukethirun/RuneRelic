@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f0df">
+<title>Rune &amp; Relic</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="topbar">
+    <div><h1>Rune<span>&</span>Relic</h1><p class="chapter" id="chapter">บทที่ 1</p></div>
+    <button class="quiet" id="reset" aria-label="เริ่มใหม่">↻</button>
+  </header>
+  <section class="enemy-panel" aria-label="การต่อสู้">
+    <div class="arena">
+      <div class="arena-art" id="arena-art" aria-hidden="true"></div><div class="enemy-emblem" id="enemy-icon" aria-hidden="true">🍄</div><div class="battle-fx" id="battle-fx" aria-hidden="true"></div>
+      <div class="region" id="region"></div>
+      <div class="intent" id="intent"></div>
+    </div>
+    <div class="enemy-detail"><div><strong id="enemy-name"></strong><small id="enemy-sub"></small></div><span id="enemy-count" class="num"></span></div>
+    <div class="meter enemy-meter" role="meter" aria-label="HP ศัตรู" aria-valuemin="0" id="enemy-meter"><i id="enemy-fill"></i></div>
+  </section>
+  <section class="player-panel">
+    <div class="player-icon" aria-hidden="true"><div class="hero-art"></div><span>✺</span></div>
+    <div class="player-main"><div class="player-line"><strong>นักสำรวจรูน</strong><span class="num" id="player-health"></span></div><div class="meter player-meter" role="meter" aria-label="HP ผู้เล่น" aria-valuemin="0" id="player-meter"><i id="player-fill"></i></div></div>
+    <div class="shield" aria-label="โล่">⬡ <b id="shield">0</b></div>
+  </section>
+  <div class="board-head"><p id="message" aria-live="polite"></p><button class="hint" id="hint">ใบ้</button></div>
+  <section class="board" id="board" aria-label="กระดานรูน 6 คูณ 6"></section>
+  <div class="legend" id="legend"></div>
+  <button class="spell" id="spell" disabled><span>✦</span><div><strong>Rune Burst</strong><small>พลังเวทสะสม</small></div><b id="energy">0 / 12</b><i id="energy-fill"></i></button>
+  <footer><span id="turn">รอบ 0</span><span id="best">คอมโบสูงสุด 0</span><span class="stage-progress" id="stage-progress" aria-label="ด่าน"></span></footer>
+  <section class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="overlay-title"><div class="modal"><div id="overlay-icon" class="modal-icon"></div><h2 id="overlay-title"></h2><p id="overlay-text"></p><div class="choices" id="choices"></div><button id="restart" class="primary" hidden>ผจญภัยอีกครั้ง</button></div></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
